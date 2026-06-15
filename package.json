@@ -1,0 +1,25 @@
+{
+  "name": "nova-crm",
+  "version": "1.0.0",
+  "description": "Mobile-first CRM (Customer Relationship Management) application for managing and tracking customer information efficiently.",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "build": "echo 'Nova CRM is a static application. No build step required.'",
+    "deploy": "echo 'Deploy to GitHub Pages, Vercel, or Netlify'"
+  },
+  "keywords": [
+    "crm",
+    "customer-relationship-management",
+    "mobile-first",
+    "customer-management",
+    "sales",
+    "business"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/nova-crm"
+  }
+}
