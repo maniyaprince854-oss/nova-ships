@@ -11,6 +11,7 @@ let editingId = null;
 let profileId = null;
 let activityCustomerId = null;
 let currentNav = 'dashboard';
+let selectedNoteImage = null;
 
 // ── Constants ──────────────────────────────────────────────────────────────
 
@@ -102,6 +103,35 @@ function esc(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function handleNoteImageSelect(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    selectedNoteImage = e.target.result;
+    const preview = document.getElementById('note-img-preview');
+    const container = document.getElementById('note-img-preview-container');
+    if (preview && container) {
+      preview.src = selectedNoteImage;
+      container.style.display = 'block';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearNoteImage() {
+  selectedNoteImage = null;
+  const input = document.getElementById('note-img-input');
+  if (input) input.value = '';
+  const container = document.getElementById('note-img-preview-container');
+  if (container) container.style.display = 'none';
+}
+
+function previewImage(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-modal').classList.remove('hidden');
 }
 
 // ── Navigation ─────────────────────────────────────────────────────────────
@@ -426,9 +456,17 @@ function buildProfileHTML(c) {
     <div class="info-card">
       <h3>Notes</h3>
       <div id="notes-list">${renderNotesHTML(c)}</div>
-      <div class="note-input-area">
-        <textarea id="note-input" placeholder="Add a note..."></textarea>
-        <button class="note-send" onclick="addNote('${c.id}')" aria-label="Add note">
+      <div id="note-img-preview-container" style="display:none; position:relative; margin-top:8px; margin-bottom:8px; width:fit-content;">
+        <img id="note-img-preview" src="" style="max-height:80px; border-radius:6px; display:block;" />
+        <button onclick="clearNoteImage()" style="position:absolute; top:-6px; right:-6px; background:#A32D2D; color:#fff; border:none; border-radius:50%; width:18px; height:18px; display:flex; align-items:center; justify-content:center; font-size:10px; cursor:pointer;" aria-label="Clear image">&times;</button>
+      </div>
+      <div class="note-input-area" style="position:relative; align-items:flex-end; gap:6px;">
+        <input type="file" id="note-img-input" accept="image/*" style="display:none;" onchange="handleNoteImageSelect(this)" />
+        <button class="quick-btn" onclick="document.getElementById('note-img-input').click()" style="height:36px; width:36px; border-radius:8px; margin:0; display:flex; align-items:center; justify-content:center;" aria-label="Attach Image">
+          <i class="ti ti-photo" aria-hidden="true" style="font-size:18px;"></i>
+        </button>
+        <textarea id="note-input" placeholder="Add a note..." style="margin:0;"></textarea>
+        <button class="note-send" onclick="addNote('${c.id}')" aria-label="Add note" style="height:36px; width:36px; margin:0;">
           <i class="ti ti-send" aria-hidden="true"></i>
         </button>
       </div>
@@ -470,7 +508,8 @@ function renderNotesHTML(c) {
             <i class="ti ti-trash" aria-hidden="true"></i>
           </button>
         </div>
-        <div class="note-text">${esc(n.text)}</div>
+        ${n.text ? `<div class="note-text">${esc(n.text)}</div>` : ''}
+        ${n.image ? `<img src="${n.image}" class="note-img" onclick="previewImage('${n.image}')" style="max-width:100%; max-height:200px; object-fit:cover; border-radius:8px; margin-top:8px; cursor:pointer; display:block;" alt="Note image" />` : ''}
       </div>
     `).join('');
 }
@@ -478,13 +517,14 @@ function renderNotesHTML(c) {
 function addNote(custId) {
   const input = document.getElementById('note-input');
   const text  = input.value.trim();
-  if (!text) return;
+  if (!text && !selectedNoteImage) return;
   const c = db.customers.find(x => x.id === custId);
   if (!c) return;
   if (!c.notes) c.notes = [];
-  c.notes.push({ id: uid(), text, ts: Date.now() });
+  c.notes.push({ id: uid(), text, image: selectedNoteImage, ts: Date.now() });
   save();
   input.value = '';
+  clearNoteImage();
   document.getElementById('notes-list').innerHTML = renderNotesHTML(c);
 }
 

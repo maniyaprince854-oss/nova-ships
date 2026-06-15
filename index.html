@@ -223,6 +223,16 @@
     </div>
   </div>
 
+  <!-- Lightbox Modal for Image Preview -->
+  <div class="modal-overlay hidden" id="lightbox-modal" onclick="closeModal('lightbox-modal')" style="background: rgba(0,0,0,0.85); align-items: center; justify-content: center;">
+    <div style="position:relative; width:100%; max-width:480px; display:flex; align-items:center; justify-content:center; padding:16px;" onclick="event.stopPropagation()">
+      <button class="icon-btn" onclick="closeModal('lightbox-modal')" aria-label="Close" style="position:absolute; top:-16px; right:-16px; background:rgba(0,0,0,0.5); border:none; color:#fff; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center;">
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Preview" style="max-width:100%; max-height:80vh; object-fit:contain; border-radius:8px; box-shadow:0 8px 30px rgba(0,0,0,0.5);" />
+    </div>
+  </div>
+
 </div><!-- /.app -->
 
 <script src="src/app.js"></script>

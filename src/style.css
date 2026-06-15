@@ -801,3 +801,23 @@ body {
   display: block;
   margin-bottom: 12px;
 }
+
+/* ── Note Images & Lightbox ── */
+.note-img {
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.note-img:hover {
+  opacity: 0.9;
+  transform: scale(1.01);
+}
+
+#note-img-preview-container button {
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+#note-img-preview-container button:hover {
+  background-color: #BD3A3A !important;
+  transform: scale(1.1);
+}
+
